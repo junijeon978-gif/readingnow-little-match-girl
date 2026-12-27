@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#151d2e">
+<title>The Little Match Girl · 리딩나우 듣기 도장판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  /*
+   * Look: a warm match-light in a winter night
+   * night-sky navy (#151d2e), match-gold (#f5c16c), flame cream (#fdf6e6).
+   * The gold flame fills the bar as the story is heard, and the seal
+   * only lights up when the whole story has really been listened to.
+   */
+  :root {
+    --bg: #151d2e;
+    --bg-elev: #1c2740;
+    --bg-card: #243050;
+    --line: rgba(245, 193, 108, 0.26);
+    --line-soft: rgba(255, 255, 255, 0.10);
+    --text: #fdf6e6;
+    --muted: #b7c1d6;
+    --gold: #f5c16c;
+    --gold-hi: #ffe2a6;
+    --gold-deep: #c88f37;
+    --gold-ink: #2a1b05;
+    --flame: #ffb54d;
+    --radius: 18px;
+    --rail-pad: 13px;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background:
+      radial-gradient(120% 60% at 50% 0%, #263556 0%, #1a2439 45%, var(--bg) 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px 16px calc(34px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---------------------------------------------------------- header */
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .title-block { min-width: 0; flex: 1 1 220px; }
+  .title-block h1 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: clamp(23px, 4.6vw, 31px);
+    line-height: 1.15;
+    letter-spacing: 0.005em;
+    color: var(--gold);
+    text-shadow: 0 2px 14px rgba(245, 193, 108, 0.28);
+  }
+  .title-block p {
+    margin: 5px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .pct-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--line);
+    font-family: 'Jua', sans-serif;
+    white-space: nowrap;
+  }
+  .pct-pill .num { font-size: 27px; color: var(--gold); line-height: 1; min-width: 1.2em; text-align: right; }
+  .pct-pill .unit { font-size: 14px; color: var(--muted); }
+
+  /* ---------------------------------------------------------- status (locked) */
+  .status-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 16px;
+    border-radius: 16px;
+    background: var(--bg-elev);
+    border: 1.5px dashed var(--line);
+  }
+  .lock-ic {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245, 193, 108, 0.10);
+    border: 1.5px solid var(--line);
+  }
+  .lock-ic svg { width: 22px; height: 22px; display: block; }
+  .status-text { min-width: 0; }
+  .status-text strong {
+    display: block;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .status-text .status-sub {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .status-text #pctInline { color: var(--gold); font-weight: 700; }
+
+  /* ---------------------------------------------------------- done card */
+  .done-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background:
+      radial-gradient(90% 140% at 12% 50%, rgba(245, 193, 108, 0.22) 0%, rgba(245, 193, 108, 0.05) 55%, rgba(245, 193, 108, 0.02) 100%),
+      var(--bg-elev);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 34px rgba(245, 193, 108, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .stamp {
+    position: relative;
+    flex: 0 0 auto;
+    width: 126px;
+    height: 126px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    background: radial-gradient(circle at 50% 32%, rgba(255, 226, 166, 0.34) 0%, rgba(245, 193, 108, 0.12) 58%, rgba(245, 193, 108, 0.05) 100%);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 5px rgba(245, 193, 108, 0.16), 0 0 36px rgba(245, 193, 108, 0.42);
+  }
+  .stamp::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(245, 193, 108, 0.62);
+    pointer-events: none;
+  }
+  .stamp svg.flame { width: 40px; height: 46px; display: block; margin-top: 6px; filter: drop-shadow(0 0 8px rgba(255, 181, 77, 0.85)); }
+  .stamp .seal { font-family: 'Jua', sans-serif; font-size: 19px; color: var(--gold-hi); line-height: 1.1; letter-spacing: 0.01em; }
+  .stamp .spark { position: absolute; font-size: 13px; color: var(--gold-hi); opacity: 0.95; }
+  .stamp .spark.a { top: 10px; right: 18px; }
+  .stamp .spark.b { bottom: 16px; left: 14px; font-size: 11px; }
+  .stamp .spark.c { top: 22px; left: 12px; font-size: 10px; opacity: 0.8; }
+  .done-card.just .stamp { animation: stampPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .done-card.just { animation: glowIn 1.2s ease-out; }
+  @keyframes stampPop {
+    0% { transform: scale(0.5) rotate(-14deg); opacity: 0; }
+    55% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  @keyframes glowIn {
+    0% { box-shadow: 0 0 0 rgba(245, 193, 108, 0); }
+    45% { box-shadow: 0 0 60px rgba(245, 193, 108, 0.55); }
+    100% { box-shadow: 0 0 34px rgba(245, 193, 108, 0.20); }
+  }
+  .done-info { flex: 1 1 200px; min-width: 0; }
+  .done-info h2 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: clamp(22px, 4vw, 27px);
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .done-when {
+    margin: 6px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .capture-hint {
+    margin: 10px 0 0;
+    display: inline-block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(245, 193, 108, 0.16);
+    border: 1px solid rgba(245, 193, 108, 0.5);
+    color: var(--gold-hi);
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  /* ---------------------------------------------------------- main grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 840px) {
+    .main-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  }
+
+  .theater {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-width: 0;
+  }
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0c1322;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .stage img.scene-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.65s ease;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+  .stage img.scene-img.visible { opacity: 1; }
+  .stage.playing img.scene-img.visible { animation: kenBurns 16s ease-in-out infinite alternate; }
+  @keyframes kenBurns {
+    0% { transform: scale(1.0) translate(0, 0); }
+    100% { transform: scale(1.07) translate(-1.0%, -0.7%); }
+  }
+
+  .brand-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px 4px 7px;
+    border-radius: 999px;
+    background: rgba(21, 29, 46, 0.80);
+    border: 1px solid rgba(245, 193, 108, 0.78);
+    color: var(--gold);
+    font-family: 'Jua', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 0.01em;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  }
+  .brand-badge .book-ic {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--gold); color: #2a1b05;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .brand-badge .book-ic svg { width: 10px; height: 10px; display: block; }
+
+  .stage-banner {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 88%;
+    padding: 6px 14px;
+    border-radius: 14px;
+    background: rgba(21, 29, 46, 0.78);
+    border: 1.5px solid rgba(245, 193, 108, 0.78);
+    color: var(--gold-hi);
+    font-family: 'Jua', sans-serif;
+    font-size: clamp(14px, 3.1vw, 20px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    z-index: 4;
+  }
+  .stage-banner.show { opacity: 1; }
+
+  .subtitle-bar {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 9px;
+    padding: 7px 13px;
+    border-radius: 13px;
+    background: rgba(14, 20, 36, 0.80);
+    border: 1px solid rgba(245, 193, 108, 0.5);
+    color: #fffdf7;
+    font-size: clamp(12.5px, 2.7vw, 17px);
+    font-weight: 700;
+    line-height: 1.38;
+    text-align: center;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.16s ease;
+    z-index: 4;
+  }
+  .subtitle-bar.show { opacity: 1; }
+  .subtitle-bar .quote { color: var(--gold); }
+
+  .center-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 16, 30, 0.22);
+    transition: opacity 0.2s ease;
+    z-index: 5;
+  }
+  .stage.playing .center-play-overlay { opacity: 0; pointer-events: none; }
+  .center-play-circle {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgba(245, 193, 108, 0.95);
+    color: var(--gold-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 193, 108, 0.5);
+  }
+  .center-play-circle svg { width: 24px; height: 24px; display: block; margin-left: 3px; }
+
+  /* ---------------------------------------------------------- controls */
+  .player-controls {
+    padding: 12px 14px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .seek-rail {
+    position: relative;
+    height: 46px;
+    width: 100%;
+  }
+  .seek-rail canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+  }
+  input[type="range"].seek-slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 46px;
+    margin: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    touch-action: pan-y;
+  }
+  input[type="range"].seek-slider:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; border-radius: 12px; }
+  input[type="range"].seek-slider::-webkit-slider-runnable-track { height: 14px; background: transparent; border: 0; }
+  input[type="range"].seek-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #fff4d6 0%, var(--gold-hi) 32%, var(--gold) 62%, var(--gold-deep) 100%);
+    border: 2px solid #3a2607;
+    box-shadow: 0 0 0 3px rgba(245, 193, 108, 0.26), 0 2px 8px rgba(0, 0, 0, 0.55);
+  }
+  input[type="range"].seek-slider::-moz-range-track { height: 14px; background: transparent; border: 0; }
+  input[type="range"].seek-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #fff4d6 0%, var(--gold-hi) 32%, var(--gold) 62%, var(--gold-deep) 100%);
+    border: 2px solid #3a2607;
+    box-shadow: 0 0 0 3px rgba(245, 193, 108, 0.26), 0 2px 8px rgba(0, 0, 0, 0.55);
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .legend .sw { width: 12px; height: 10px; border-radius: 3px; display: inline-block; }
+  .legend .sw.gold { background: var(--gold); }
+  .legend .sw.dim { background: rgba(255, 255, 255, 0.16); }
+  .time-text {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .transport-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-play-main {
+    min-height: 48px;
+    min-width: 104px;
+    padding: 0 16px;
+    border-radius: 13px;
+    border: 0;
+    background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, #e3aa52 100%);
+    color: var(--gold-ink);
+    font-family: 'Jua', sans-serif;
+    font-size: 16.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
+    transition: transform 0.12s ease;
+  }
+  .btn-play-main:active { transform: scale(0.96); }
+
+  .speed-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .speed-label { font-size: 13px; color: var(--muted); margin-right: 2px; }
+  .btn-chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn-chip:active { transform: scale(0.96); }
+  .btn-chip.active { background: var(--gold); color: var(--gold-ink); border-color: var(--gold); }
+
+  .watch-hint {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  /* ---------------------------------------------------------- rules card */
+  .rules {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .rules h2 {
+    margin: 0 0 10px;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .rules ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .rules li { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+  .rules li strong { color: var(--text); font-weight: 600; }
+  .rules .ri {
+    flex: 0 0 auto;
+    width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(245, 193, 108, 0.14);
+    border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .rules .ri svg { width: 15px; height: 15px; display: block; }
+
+  /* ---------------------------------------------------------- toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 16px);
+    max-width: calc(100vw - 28px);
+    text-align: center;
+    background: var(--gold);
+    color: var(--gold-ink);
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 40;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------------------------------------------------------- stamp board */
+  .board-owner {
+    margin: 6px 0 0;
+    font-family: 'Jua', sans-serif;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .hero-sub { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+
+  .stamp-board {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 14px 12px;
+  }
+  .board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .board-head h2 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .board-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+  .board-count {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(245, 193, 108, 0.12);
+    border: 1.5px solid var(--line);
+    font-family: 'Jua', sans-serif;
+    white-space: nowrap;
+  }
+  .board-count strong { font-size: 24px; font-weight: 400; color: var(--gold); line-height: 1; }
+  .board-count span { font-size: 14px; color: var(--muted); }
+
+  .stamp-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (min-width: 700px) {
+    .stamp-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+  }
+  .stamp-cell {
+    position: relative;
+    aspect-ratio: 1 / 1.12;
+    min-height: 54px;
+    border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .stamp-cell.empty {
+    border: 1.5px dashed rgba(245, 193, 108, 0.26);
+    background: rgba(255, 255, 255, 0.025);
+  }
+  .stamp-cell .stamp-num {
+    font-family: 'Jua', sans-serif;
+    font-size: 15px;
+    color: rgba(183, 193, 214, 0.42);
+  }
+  .stamp-cell.filled {
+    border: 1.5px solid var(--gold);
+    background: radial-gradient(circle at 50% 34%, rgba(255, 226, 166, 0.30) 0%, rgba(245, 193, 108, 0.10) 62%, rgba(245, 193, 108, 0.03) 100%);
+    box-shadow: 0 0 14px rgba(245, 193, 108, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+  .stamp-cell.filled::after {
+    content: '\2726';
+    position: absolute;
+    top: 3px;
+    right: 5px;
+    font-size: 9px;
+    color: var(--gold-hi);
+    opacity: 0.85;
+  }
+  .stamp-flame { display: flex; align-items: center; justify-content: center; }
+  .stamp-flame svg {
+    width: 21px;
+    height: 29px;
+    display: block;
+    filter: drop-shadow(0 0 6px rgba(255, 181, 77, 0.7));
+  }
+  .stamp-date {
+    font-family: 'Jua', sans-serif;
+    font-size: 11.5px;
+    color: var(--gold-hi);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stamp-cell.just { animation: cellPop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes cellPop {
+    0% { transform: scale(0.3) rotate(-16deg); opacity: 0; }
+    55% { transform: scale(1.18) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+  .board-foot { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .done-again {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-hi);
+    line-height: 1.45;
+  }
+
+  /* ---------------------------------------------------------- reset banner */
+  .reset-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 15px;
+    border-radius: 16px;
+    background: rgba(200, 110, 90, 0.14);
+    border: 1.5px solid rgba(255, 170, 140, 0.55);
+  }
+  .reset-banner strong {
+    display: block;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 17px;
+    color: #ffd9c9;
+  }
+  .reset-banner p { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .rb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .rb-actions button { min-height: 44px; }
+
+  /* ---------------------------------------------------------- quiet reset footer */
+  .reset-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+  .btn-reset-quiet {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: transparent;
+    color: rgba(183, 193, 214, 0.72);
+    font-family: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .btn-reset-quiet:active { background: rgba(255, 255, 255, 0.06); }
+  .reset-foot-note { font-size: 11.5px; color: rgba(183, 193, 214, 0.5); }
+
+  /* ---------------------------------------------------------- modal */
+  body.modal-open { overflow: hidden; }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(8, 12, 22, 0.72);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px 18px 16px;
+    border-radius: 20px;
+    background: var(--bg-elev);
+    border: 1.5px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    text-align: center;
+  }
+  .modal-ic { font-size: 30px; line-height: 1; margin-bottom: 6px; }
+  .modal h3 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 21px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .modal p { margin: 8px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .modal-actions button {
+    flex: 1 1 0;
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: 13px;
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .btn-modal-ghost { border: 1px solid rgba(255, 255, 255, 0.18); background: var(--bg-card); color: var(--text); }
+  .btn-modal-next { border: 0; background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold) 55%, #e3aa52 100%); color: var(--gold-ink); }
+  .btn-modal-danger { border: 0; background: linear-gradient(180deg, #ffb09a 0%, #e2705a 60%, #c85643 100%); color: #2a0d07; }
+  button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="reset-banner" id="resetBanner" hidden aria-live="polite">
+    <div class="rb-text">
+      <strong>도장 초기화 링크로 열렸어요</strong>
+      <p>아직 도장은 지워지지 않았어요. 확인 버튼을 누르면 초기화 절차가 시작돼요.</p>
+    </div>
+    <div class="rb-actions">
+      <button type="button" class="btn-modal-danger" id="resetBannerConfirm">초기화 확인</button>
+      <button type="button" class="btn-modal-ghost" id="resetBannerCancel">그만두기</button>
+    </div>
+  </section>
+
+  <header class="hero">
+    <div class="title-block">
+      <h1>The Little Match Girl</h1>
+      <p class="board-owner" id="boardOwner">나의 듣기 도장판</p>
+      <p class="hero-sub">매일 1번, 끝까지 들으면 성냥불 도장이 하나씩 쌓여요</p>
+    </div>
+    <div class="pct-pill">
+      <span class="num" id="pctNum">0</span>
+      <span class="unit">% 들음</span>
+    </div>
+  </header>
+
+  <section class="stamp-board" id="stampBoard" aria-labelledby="boardHeading">
+    <div class="board-head">
+      <div>
+        <h2 id="boardHeading">듣기 도장판</h2>
+        <p class="board-sub">하루에 한 번, 끝까지 다 들으면 오늘의 도장이 찍혀요</p>
+      </div>
+      <div class="board-count" aria-live="polite"><strong id="stampCount">0</strong><span> / 20회</span></div>
+    </div>
+    <ol class="stamp-grid" id="stampGrid" aria-label="성냥불 도장 20칸"></ol>
+    <p class="board-foot" id="boardFoot">도장이 쌓이면 선생님께 이 화면을 캡처해서 보내 주세요!</p>
+  </section>
+
+  <section class="status-card" id="statusCard">
+    <div class="lock-ic" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#f5c16c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+        <circle cx="12" cy="16" r="1.3" fill="#f5c16c" stroke="none"></circle>
+      </svg>
+    </div>
+    <div class="status-text">
+      <strong id="statusTitle">아직 오늘 도장 전이에요</strong>
+      <p class="status-sub"><span id="pctInline">0%</span> 들음 · <span id="statusMsg">오늘 끝까지 들으면 첫 번째 도장이 찍혀요</span></p>
+    </div>
+  </section>
+
+  <section class="done-card" id="doneCard" hidden aria-live="polite">
+    <div class="stamp" id="stamp" aria-hidden="true">
+      <span class="spark a">✦</span>
+      <span class="spark b">✦</span>
+      <span class="spark c">✦</span>
+      <svg class="flame" viewBox="0 0 32 44" aria-hidden="true">
+        <defs>
+          <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff3cf"></stop>
+            <stop offset="55%" stop-color="#ffd37c"></stop>
+            <stop offset="100%" stop-color="#f5a83c"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M16 2 C 21 11, 28 16, 26 27 C 25 36, 20 41, 16 42 C 12 41, 7 36, 6 27 C 4 16, 11 11, 16 2 Z" fill="url(#flameGrad)"></path>
+        <path d="M16 21 C 19 27, 21 30, 20 34 C 19 38, 17 39.5, 16 40 C 12.5 39, 10.5 35, 11.5 31 C 12.5 27, 14 25, 16 21 Z" fill="#fff8e2"></path>
+      </svg>
+      <span class="seal">듣기 완료!</span>
+    </div>
+    <div class="done-info">
+      <h2 id="doneTitle">축하해요! 오늘의 도장이 찍혔어요</h2>
+      <p class="done-when" id="doneAtText"></p>
+      <p class="done-again" id="doneAgain" hidden></p>
+      <p class="capture-hint">선생님께 이 화면을 캡처해서 보내 주세요!</p>
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <section class="theater">
+      <div class="stage" id="stage" role="button" tabindex="0" aria-label="동화 듣기 재생 또는 일시정지">
+        <img class="scene-img visible" id="imgA" src="img/intro.jpg" alt="The Little Match Girl story scene">
+        <img class="scene-img" id="imgB" src="img/s01.jpg" alt="">
+        <div class="brand-badge"><span class="book-ic"><svg viewBox="0 0 24 24" fill="#2a1b05"><path d="M3 5.5c3 0 6 .6 8.2 2.2v13c-2.2-1.6-5.2-2.2-8.2-2.2v-13zM21 5.5c-3 0-6 .6-8.2 2.2v13c2.2-1.6 5.2-2.2 8.2-2.2v-13z"></path></svg></span>English_reading now</div>
+        <div class="stage-banner show" id="stageBanner">The little match girl</div>
+        <div class="subtitle-bar" id="subtitleBar"></div>
+        <div class="center-play-overlay" id="centerOverlay">
+          <div class="center-play-circle">
+            <svg viewBox="0 0 24 24" fill="#2a1b05"><path d="M7 4.5v15l13-7.5-13-7.5z"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <audio id="storyAudio" src="story_audio.mp3" preload="auto"></audio>
+
+      <div class="player-controls">
+        <div class="seek-rail" id="seekRail">
+          <canvas id="heardCanvas" aria-hidden="true"></canvas>
+          <input type="range" class="seek-slider" id="seekSlider" min="0" max="98.115" step="0.1" value="0"
+                 aria-label="재생 위치 (들은 곳까지만 이동할 수 있어요)">
+        </div>
+
+        <div class="legend-row">
+          <span class="legend"><i class="sw gold"></i>들은 구간</span>
+          <span class="legend"><i class="sw dim"></i>아직 안 들은 구간</span>
+          <span class="time-text" id="timeText">00:00 / 01:38</span>
+        </div>
+
+        <div class="transport-row">
+          <button type="button" class="btn-play-main" id="playBtn">▶ 재생</button>
+          <div class="speed-group" role="group" aria-label="배속">
+            <span class="speed-label">배속</span>
+            <button type="button" class="btn-chip speed-btn" data-rate="0.8">0.8x</button>
+            <button type="button" class="btn-chip speed-btn active" data-rate="1">1.0x</button>
+            <button type="button" class="btn-chip speed-btn" data-rate="1.2">1.2x</button>
+          </div>
+        </div>
+
+        <div class="watch-hint" id="watchHint">
+          아직 안 들은 부분은 건너뛸 수 없어요. 들어 둔 곳까지는 되감아 다시 들을 수 있어요.
+        </div>
+      </div>
+    </section>
+
+    <section class="rules">
+      <h2>듣기 규칙</h2>
+      <ul>
+        <li>
+          <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c16c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></span>
+          <span><strong>건너뛰기 금지</strong> — 아직 안 들은 부분으로는 바를 끌어 옮길 수 없어요. 들은 최대 지점까지만 움직여요.</span>
+        </li>
+        <li>
+          <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f5c16c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.2 2"></path></svg></span>
+          <span><strong>실제로 들은 구간만</strong> — 0.5초 단위로 재생된 구간을 기록해요. 배속(0.8x·1.0x·1.2x)은 바꿀 수 있지만 모든 구간이 실제로 재생돼야 해요.</span>
+        </li>
+        <li>
+          <span class="ri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#f5c16c"><path d="M12 2c2.2 3.2 6 5.2 6 10a6 6 0 0 1-12 0c0-2.4 1.2-3.9 2.4-5.4.5 1.3 1.2 1.9 2 2.3C10.2 6.6 10.8 4.2 12 2z"></path></svg></span>
+          <span><strong>95% 이상 + 끝까지</strong> — 위·아래 조건을 모두 채우면 ‘듣기 완료!’ 도장이 저절로 찍혀요. 직접 체크하는 버튼은 없어요.</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="reset-foot">
+    <button type="button" class="btn-reset-quiet" id="resetOpenBtn">도장 초기화</button>
+    <span class="reset-foot-note">선생님·관리용</span>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="resetModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="도장 초기화 확인">
+    <div class="modal-step" id="resetStep1">
+      <div class="modal-ic" aria-hidden="true">🕯️</div>
+      <h3 id="resetModalTitle">정말 도장을 0개로 초기화할까요?</h3>
+      <p id="resetModalDesc">이 도장판의 도장이 모두 사라져요.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-ghost" id="resetCancel1">취소</button>
+        <button type="button" class="btn-modal-next" id="resetNext">계속</button>
+      </div>
+    </div>
+    <div class="modal-step" id="resetStep2" hidden>
+      <div class="modal-ic" aria-hidden="true">⚠️</div>
+      <h3>한 번 더 확인할게요</h3>
+      <p id="resetStep2Desc">0개로 초기화하면 되돌릴 수 없어요. 정말 지울까요?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-ghost" id="resetCancel2">취소</button>
+        <button type="button" class="btn-modal-danger" id="resetConfirm">네, 0개로 초기화</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="timeline_data.js"></script>
+<script src="logic.js"></script>
+<script id="appScript">
+(function () {
+  'use strict';
+
+  var L = window.LMGLogic;
+  var GOAL = L.GOAL;
+
+  var DURATION = (typeof window.LMG_DURATION === 'number' && window.LMG_DURATION > 0) ? window.LMG_DURATION : 98.1;
+  var INTRO_END = window.LMG_INTRO_END || 4.4;
+  var ENDING_START = window.LMG_ENDING_START || 91.4;
+  var SCENES = window.LMG_SCENES || [];
+  var SUBTITLES = window.LMG_SUBTITLES || [];
+
+  var SKIP_MSG = '아직 안 들은 부분은 건너뛸 수 없어요 🕯️';
+  var ALREADY_TODAY_MSG = '오늘 도장은 이미 받았어요! 다시 듣기는 언제든 가능해요 🕯️';
+  var FULL_MSG = '20회 도장판을 모두 채웠어요! 🎉';
+  var THANKS_CAPTURE = '선생님께 이 화면을 캡처해서 보내 주세요!';
+
+  var FLAME_SVG =
+    '<svg viewBox="0 0 32 44" aria-hidden="true">' +
+    '<path d="M16 2 C 21 11, 28 16, 26 27 C 25 36, 20 41, 16 42 C 12 41, 7 36, 6 27 C 4 16, 11 11, 16 2 Z" fill="#f5c16c"></path>' +
+    '<path d="M16 21 C 19 27, 21 30, 20 34 C 19 38, 17 39.5, 16 40 C 12.5 39, 10.5 35, 11.5 31 C 12.5 27, 14 25, 16 21 Z" fill="#fff8e2"></path>' +
+    '</svg>';
+
+  // ------------------------------------------------------------------ elements
+  var audio = document.getElementById('storyAudio');
+  var stage = document.getElementById('stage');
+  var imgA = document.getElementById('imgA');
+  var imgB = document.getElementById('imgB');
+  var stageBanner = document.getElementById('stageBanner');
+  var subtitleBar = document.getElementById('subtitleBar');
+  var playBtn = document.getElementById('playBtn');
+  var seekSlider = document.getElementById('seekSlider');
+  var seekRail = document.getElementById('seekRail');
+  var heardCanvas = document.getElementById('heardCanvas');
+  var timeText = document.getElementById('timeText');
+  var pctNum = document.getElementById('pctNum');
+  var pctInline = document.getElementById('pctInline');
+  var statusCard = document.getElementById('statusCard');
+  var statusTitle = document.getElementById('statusTitle');
+  var statusMsg = document.getElementById('statusMsg');
+  var doneCard = document.getElementById('doneCard');
+  var doneTitle = document.getElementById('doneTitle');
+  var doneAtText = document.getElementById('doneAtText');
+  var doneAgain = document.getElementById('doneAgain');
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed-btn'));
+  var toastEl = document.getElementById('toast');
+
+  var boardOwner = document.getElementById('boardOwner');
+  var stampCount = document.getElementById('stampCount');
+  var stampGrid = document.getElementById('stampGrid');
+  var boardFoot = document.getElementById('boardFoot');
+
+  var resetBanner = document.getElementById('resetBanner');
+  var resetBannerConfirm = document.getElementById('resetBannerConfirm');
+  var resetBannerCancel = document.getElementById('resetBannerCancel');
+  var resetOpenBtn = document.getElementById('resetOpenBtn');
+  var resetModal = document.getElementById('resetModal');
+  var resetStep1 = document.getElementById('resetStep1');
+  var resetStep2 = document.getElementById('resetStep2');
+  var resetModalDesc = document.getElementById('resetModalDesc');
+  var resetStep2Desc = document.getElementById('resetStep2Desc');
+  var resetCancel1 = document.getElementById('resetCancel1');
+  var resetCancel2 = document.getElementById('resetCancel2');
+  var resetNext = document.getElementById('resetNext');
+  var resetConfirm = document.getElementById('resetConfirm');
+
+  // ------------------------------------------------------------------ URL params (?id= & ?reset=1)
+  function readParams() {
+    var out = { id: '', reset: false };
+    var q = window.location.search || '';
+    if (q.charAt(0) === '?') q = q.slice(1);
+    if (!q) return out;
+    if (typeof URLSearchParams !== 'undefined') {
+      try {
+        var sp = new URLSearchParams(q);
+        out.id = L.sanitizeId(sp.get('id') || '');
+        out.reset = sp.get('reset') === '1';
+        return out;
+      } catch (e) {}
+    }
+    var parts = q.split('&');
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      var kv = parts[i].split('=');
+      var k = kv[0] || '';
+      var v = kv.slice(1).join('=') || '';
+      try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+      if (k === 'id') out.id = L.sanitizeId(v);
+      else if (k === 'reset' && v === '1') out.reset = true;
+    }
+    return out;
+  }
+
+  var params = readParams();
+  var studentId = params.id;
+
+  // ------------------------------------------------------------------ storage (fallback to memory when blocked)
+  function createMemStorage() {
+    var map = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(map, k) ? map[k] : null; },
+      setItem: function (k, v) { map[k] = String(v); },
+      removeItem: function (k) { delete map[k]; }
+    };
+  }
+
+  var storage = null;
+  var storagePersistent = false;
+  try {
+    storage = window.localStorage;
+    storage.setItem('__lmg_probe__', '1');
+    storage.removeItem('__lmg_probe__');
+    storagePersistent = true;
+  } catch (e) {
+    storagePersistent = false;
+    storage = createMemStorage();
+  }
+
+  // ------------------------------------------------------------------ board state
+  var stamps = L.loadBoard(storage, studentId);
+
+  // 'listen'         → today's stamp not earned yet: listen fully to earn it
+  // 'already_today'  → today's stamp already earned (same KST day): re-listening is free
+  // 'full'           → all 20 stamps collected: re-listening is free
+  var boardMode = 'listen';
+  if (L.stampForDay(stamps, Date.now())) boardMode = 'already_today';
+  else if (stamps.length >= GOAL) boardMode = 'full';
+
+  var unlocked = boardMode !== 'listen';
+
+  // ------------------------------------------------------------------ playback state
+  var dur = DURATION;
+  var tracker = L.createTracker(DURATION);
+  var listenState = { lastT: 0, frontier: 0, reachedEnd: false };
+  var dragging = false;
+  var activeLayer = 'A';
+  var currentSceneName = 'intro';
+  var drawQueued = false;
+  var lastFocus = null;
+
+  SCENES.forEach(function (s) { var im = new Image(); im.src = s.img; });
+
+  // ------------------------------------------------------------------ helpers
+  function fmtTime(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatSubtitle(text) {
+    var safe = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    safe = safe.replace(/(\"[^\"]*\"|“[^”]*”)/g, '<span class="quote">$1</span>');
+    return safe;
+  }
+
+  var toastTimer = null;
+  var lastSkipToast = 0;
+  function showToast(msg, ms) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, ms || 2400);
+  }
+  function notifySkip() {
+    var now = Date.now();
+    if (now - lastSkipToast < 1100) return;
+    lastSkipToast = now;
+    showToast(SKIP_MSG, 2200);
+  }
+
+  // ------------------------------------------------------------------ stamp board UI
+  function boardFootText() {
+    if (!storagePersistent) return '⚠ 이 브라우저 설정에서는 도장이 저장되지 않아요. 일반 브라우저 창에서 다시 열어 주세요.';
+    if (boardMode === 'full') return '20칸을 모두 채웠어요! 🎉 다시 들어도 도장은 그대로예요.';
+    if (boardMode === 'already_today') return '오늘 도장 완료! 내일 다시 들으면 도장이 하나 더 쌓여요 🕯️';
+    if (stamps.length === 0) return '첫 번째 성냥불 도장을 기다리고 있어요 🕯️ 도장이 찍히면 선생님께 캡처해서 보내 주세요!';
+    return '지금 ' + stamps.length + '개 모았어요! 오늘 들으면 ' + (stamps.length + 1) + '번째 도장이 찍혀요.';
+  }
+
+  function renderBoard(popIndex) {
+    stampCount.textContent = String(stamps.length);
+    var html = '';
+    for (var i = 0; i < GOAL; i++) {
+      var st = stamps[i];
+      if (st) {
+        var ms = new Date(st.at).getTime();
+        if (isNaN(ms)) ms = Date.now();
+        var isNew = (i === popIndex);
+        html += '<li class="stamp-cell filled' + (isNew ? ' just' : '') + '" data-index="' + (i + 1) + '" ' +
+          'aria-label="' + (i + 1) + '번 도장, ' + escapeHtml(L.koreanDate(ms)) + ' 완료">' +
+          '<span class="stamp-flame" aria-hidden="true">' + FLAME_SVG + '</span>' +
+          '<span class="stamp-date">' + escapeHtml(L.shortDate(st.date)) + '</span>' +
+          '</li>';
+      } else {
+        html += '<li class="stamp-cell empty" data-index="' + (i + 1) + '" ' +
+          'aria-label="' + (i + 1) + '번 칸, 아직 비어 있어요">' +
+          '<span class="stamp-num" aria-hidden="true">' + (i + 1) + '</span>' +
+          '</li>';
+      }
+    }
+    stampGrid.innerHTML = html;
+    boardFoot.textContent = boardFootText();
+  }
+
+  function renderStatus() {
+    statusTitle.textContent = '아직 오늘 도장 전이에요';
+    var nextN = stamps.length + 1;
+    statusMsg.textContent = stamps.length === 0
+      ? '오늘 끝까지 들으면 첫 번째 도장이 찍혀요'
+      : '오늘 끝까지 들으면 ' + nextN + '번째 도장이 찍혀요';
+  }
+
+  function renderDone(justNow) {
+    statusCard.hidden = true;
+    doneCard.hidden = false;
+
+    var title = '';
+    var whenText = '';
+    var againText = '';
+    var showAgain = false;
+    var st = null;
+
+    if (boardMode === 'already_today') {
+      st = L.stampForDay(stamps, Date.now());
+      title = '오늘의 도장을 받았어요 🕯️';
+      showAgain = true;
+      againText = ALREADY_TODAY_MSG;
+    } else if (boardMode === 'full') {
+      st = stamps.length ? stamps[stamps.length - 1] : null;
+      title = FULL_MSG;
+      showAgain = true;
+      againText = '도장판이 가득 찼어요! 다시 듣기는 언제든 가능해요 🕯️';
+    } else {
+      st = stamps.length ? stamps[stamps.length - 1] : null;
+      title = '축하해요! 오늘의 도장이 찍혔어요';
+    }
+
+    doneTitle.textContent = title;
+
+    if (st) {
+      var ms = new Date(st.at).getTime();
+      if (isNaN(ms)) ms = Date.now();
+      whenText = L.koreanDate(ms) + ' ' + L.koreanTime(ms) + ' · ' + stamps.length + ' / ' + GOAL + '회';
+    }
+    doneAtText.textContent = whenText || '완료 시각이 기록되었어요';
+
+    doneAgain.hidden = !showAgain;
+    doneAgain.textContent = showAgain ? againText : '';
+
+    pctNum.textContent = '100';
+    pctInline.textContent = '100%';
+
+    if (justNow) {
+      doneCard.classList.remove('just');
+      void doneCard.offsetWidth;
+      doneCard.classList.add('just');
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+    }
+    queueDraw();
+  }
+
+  // ------------------------------------------------------------------ heard-bucket map (canvas)
+  function setupBuckets(d) {
+    dur = d;
+    tracker.setup(d);
+    seekSlider.max = String(dur);
+    if (unlocked) tracker.fillAll();
+    timeText.textContent = fmtTime(0) + ' / ' + fmtTime(dur);
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    r = Math.min(r, h / 2, w / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2);
+    ctx.lineTo(x + r, y + h);
+    ctx.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5);
+    ctx.closePath();
+  }
+
+  function queueDraw() {
+    if (drawQueued) return;
+    drawQueued = true;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 50); };
+    raf(function () { drawQueued = false; drawHeard(); });
+  }
+
+  function drawHeard() {
+    if (!heardCanvas) return;
+    var rect = seekRail.getBoundingClientRect();
+    var w = Math.round(rect.width), h = Math.round(rect.height);
+    if (!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
+    if (heardCanvas.width !== pw || heardCanvas.height !== ph) {
+      heardCanvas.width = pw;
+      heardCanvas.height = ph;
+    }
+    var ctx = heardCanvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var pad = 13;
+    var barH = 14;
+    var y = (h - barH) / 2;
+    var x0 = pad, x1 = w - pad;
+    var totalW = Math.max(1, x1 - x0);
+
+    roundRectPath(ctx, x0, y, totalW, barH, barH / 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.13)';
+    ctx.fill();
+
+    var cover = tracker.cover;
+    var blen = tracker.blen;
+    var nB = tracker.bucketCount;
+    if (!cover) return;
+    ctx.save();
+    roundRectPath(ctx, x0, y, totalW, barH, barH / 2);
+    ctx.clip();
+
+    var cellW = totalW / nB;
+    var gap = cellW >= 4 ? 1 : 0;
+    var grad = ctx.createLinearGradient(0, y, 0, y + barH);
+    grad.addColorStop(0, '#ffe6b0');
+    grad.addColorStop(0.55, '#f5c16c');
+    grad.addColorStop(1, '#e0a348');
+    ctx.fillStyle = grad;
+    for (var i = 0; i < nB; i++) {
+      var frac = blen[i] > 0 ? Math.min(1, cover[i] / blen[i]) : 0;
+      if (frac <= 0.0001) continue;
+      var bx0 = x0 + i * cellW;
+      var bw = Math.max(0.5, cellW - gap);
+      var fw = Math.max(0.6, bw * frac);
+      ctx.fillRect(bx0, y, fw, barH);
+    }
+    ctx.restore();
+  }
+
+  // ------------------------------------------------------------------ stage / subtitle sync
+  function sceneAt(t) {
+    for (var i = 0; i < SCENES.length; i++) {
+      if (t >= SCENES[i].t0 && t < SCENES[i].t1) return SCENES[i];
+    }
+    return SCENES[SCENES.length - 1];
+  }
+
+  function updateStageForTime(t) {
+    var scene = sceneAt(t);
+    if (scene && scene.name !== currentSceneName) {
+      currentSceneName = scene.name;
+      var nextImg = activeLayer === 'A' ? imgB : imgA;
+      var prevImg = activeLayer === 'A' ? imgA : imgB;
+      nextImg.src = scene.img;
+      nextImg.classList.add('visible');
+      prevImg.classList.remove('visible');
+      activeLayer = activeLayer === 'A' ? 'B' : 'A';
+    }
+
+    if (t < INTRO_END) {
+      stageBanner.textContent = 'The little match girl';
+      stageBanner.classList.add('show');
+    } else if (t >= ENDING_START) {
+      stageBanner.textContent = 'Great Job! See You Next Time!';
+      stageBanner.classList.add('show');
+    } else {
+      stageBanner.classList.remove('show');
+    }
+
+    var sub = null;
+    for (var j = 0; j < SUBTITLES.length; j++) {
+      if (t >= SUBTITLES[j].start && t <= SUBTITLES[j].end) { sub = SUBTITLES[j]; break; }
+    }
+    if (sub) {
+      if (subtitleBar.dataset.id !== sub.start + '|' + sub.text) {
+        subtitleBar.dataset.id = sub.start + '|' + sub.text;
+        subtitleBar.innerHTML = formatSubtitle(sub.text);
+      }
+      subtitleBar.classList.add('show');
+    } else {
+      subtitleBar.classList.remove('show');
+    }
+  }
+
+  // ------------------------------------------------------------------ progress / completion UI
+  function refreshProgress() {
+    if (unlocked) return;
+    var ratio = tracker.heardRatio();
+    var pct = Math.max(0, Math.min(99, Math.floor(ratio * 100 + 1e-6)));
+    if (pctNum.textContent !== String(pct)) pctNum.textContent = String(pct);
+    var s = pct + '%';
+    if (pctInline.textContent !== s) pctInline.textContent = s;
+  }
+
+  function completeNow() {
+    if (unlocked) return;
+    var res = L.addStamp(storage, studentId, Date.now());
+    var popIndex = -1;
+
+    if (res.added) {
+      stamps = res.stamps;
+      popIndex = L.indexOfStampDate(stamps, res.stamp.date);
+      boardMode = 'listen';
+      showToast('🕯️ 오늘의 도장이 찍혔어요! ' + stamps.length + ' / ' + GOAL + '회', 3200);
+    } else if (res.reason === 'already_today') {
+      stamps = res.stamps;
+      boardMode = 'already_today';
+      showToast(ALREADY_TODAY_MSG, 3600);
+    } else {
+      stamps = res.stamps;
+      boardMode = 'full';
+      showToast(FULL_MSG, 3200);
+    }
+
+    unlocked = true;
+    listenState.lastT = dur;
+    listenState.frontier = dur;
+    listenState.reachedEnd = true;
+    tracker.fillAll();
+    renderBoard(popIndex);
+    renderDone(true);
+  }
+
+  // ------------------------------------------------------------------ transport
+  function setPreview(t) {
+    var tt = Math.max(0, Math.min(dur, t));
+    timeText.textContent = fmtTime(tt) + ' / ' + fmtTime(dur);
+    updateStageForTime(tt);
+  }
+
+  function togglePlay() {
+    if (audio.paused) {
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {});
+    } else {
+      audio.pause();
+    }
+  }
+
+  playBtn.addEventListener('click', togglePlay);
+  stage.addEventListener('click', togglePlay);
+  stage.addEventListener('keydown', function (e) {
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); togglePlay(); }
+  });
+
+  audio.addEventListener('play', function () {
+    stage.classList.add('playing');
+    playBtn.textContent = '⏸ 일시정지';
+    listenState.lastT = audio.currentTime;
+  });
+  audio.addEventListener('pause', function () {
+    stage.classList.remove('playing');
+    playBtn.textContent = '▶ 재생';
+    listenState.lastT = audio.currentTime;
+  });
+
+  // --- seek bar: dragging forward past the listened frontier is blocked ---
+  function beginDrag() { dragging = true; }
+  function endDrag() { dragging = false; }
+  seekSlider.addEventListener('pointerdown', beginDrag);
+  seekSlider.addEventListener('touchstart', beginDrag, { passive: true });
+  seekSlider.addEventListener('pointerup', function () { setTimeout(endDrag, 0); });
+  seekSlider.addEventListener('touchend', function () { setTimeout(endDrag, 0); });
+  seekSlider.addEventListener('pointercancel', function () { setTimeout(endDrag, 0); });
+  seekSlider.addEventListener('keydown', beginDrag);
+  seekSlider.addEventListener('blur', endDrag);
+
+  function applySeekValue(raw) {
+    var res = L.clampSeek(tracker, raw, listenState.frontier, unlocked);
+    if (res.blocked) {
+      seekSlider.value = String(res.value);
+      notifySkip();
+    }
+    return res.value;
+  }
+
+  seekSlider.addEventListener('input', function () {
+    var raw = parseFloat(seekSlider.value);
+    var v = applySeekValue(raw);
+    setPreview(v);
+  });
+
+  seekSlider.addEventListener('change', function () {
+    var raw = parseFloat(seekSlider.value);
+    var v = applySeekValue(raw);
+    try { audio.currentTime = v; } catch (e) {}
+    listenState.lastT = v;
+    setPreview(v);
+    endDrag();
+  });
+
+  // any other way of moving (keyboard on page, scripts, media controls) is clamped too
+  audio.addEventListener('seeking', function () {
+    var t = audio.currentTime;
+    if (!unlocked && t > listenState.frontier + 0.05) {
+      listenState.lastT = listenState.frontier;
+      try { audio.currentTime = listenState.frontier; } catch (e) {}
+      notifySkip();
+      return;
+    }
+    listenState.lastT = t;
+  });
+
+  // --- playback tracking ---
+  audio.addEventListener('timeupdate', function () {
+    var t = audio.currentTime || 0;
+    if (!dragging) {
+      var sv = Math.min(t, dur);
+      if (Math.abs(parseFloat(seekSlider.value) - sv) > 0.06) seekSlider.value = String(sv);
+      timeText.textContent = fmtTime(t) + ' / ' + fmtTime(dur);
+    }
+    updateStageForTime(t);
+
+    if (unlocked) { listenState.lastT = t; return; }
+
+    var playing = !audio.paused && !audio.ended;
+    var res = L.applyTimeUpdate(tracker, listenState, t, playing, false);
+    if (res.blocked) {
+      try { audio.currentTime = res.seekTo; } catch (e) {}
+      notifySkip();
+    } else if (res.completed) {
+      completeNow();
+    }
+    refreshProgress();
+  });
+
+  audio.addEventListener('ended', function () {
+    stage.classList.remove('playing');
+    playBtn.textContent = '▶ 다시 듣기';
+    if (!unlocked) {
+      var res = L.applyEnded(tracker, listenState, false);
+      if (res.completed) completeNow();
+      refreshProgress();
+    }
+    updateStageForTime(dur - 0.01);
+  });
+
+  audio.addEventListener('loadedmetadata', function () {
+    var ad = audio.duration;
+    if (isFinite(ad) && ad > 1 && Math.abs(ad - dur) > 0.25 && listenState.frontier === 0 && !unlocked) {
+      setupBuckets(ad);
+      seekSlider.max = String(dur);
+    }
+    timeText.textContent = fmtTime(0) + ' / ' + fmtTime(dur);
+    queueDraw();
+  });
+
+  // --- speed ---
+  var savedRate = 1;
+  try {
+    savedRate = parseFloat(sessionStorage.getItem('lmg_rate') || '1');
+  } catch (e) {}
+  if ([0.8, 1, 1.2].indexOf(savedRate) === -1) savedRate = 1;
+  function applyRate(rate) {
+    audio.playbackRate = rate;
+    try { sessionStorage.setItem('lmg_rate', String(rate)); } catch (e) {}
+    speedBtns.forEach(function (b) {
+      b.classList.toggle('active', parseFloat(b.dataset.rate) === rate);
+    });
+  }
+  speedBtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyRate(parseFloat(b.dataset.rate)); });
+  });
+
+  // --- redraw map on resize ---
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(function () { queueDraw(); }).observe(seekRail); } catch (e) {}
+  }
+  window.addEventListener('resize', queueDraw);
+
+  // ------------------------------------------------------------------ reset flow (teacher only)
+  function stripResetParam() {
+    if (!params.reset) return;
+    params.reset = false;
+    try {
+      if (window.history && window.history.replaceState) {
+        var sp = new URLSearchParams(window.location.search || '');
+        sp.delete('reset');
+        var qs = sp.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      }
+    } catch (e) {}
+  }
+
+  function openResetModal() {
+    lastFocus = document.activeElement;
+    resetStep1.hidden = false;
+    resetStep2.hidden = true;
+    resetModalDesc.textContent = L.boardTitle(studentId) + '에 모인 도장 ' + stamps.length + '개가 모두 사라져요.';
+    resetStep2Desc.textContent = '0개로 초기화하면 되돌릴 수 없어요. 정말 지울까요?';
+    resetModal.hidden = false;
+    document.body.classList.add('modal-open');
+    try { resetCancel1.focus(); } catch (e) {}
+  }
+
+  function closeResetModal() {
+    resetModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function goResetStep2() {
+    resetStep1.hidden = true;
+    resetStep2.hidden = false;
+    try { resetCancel2.focus(); } catch (e) {}
+  }
+
+  function hideResetBanner() {
+    resetBanner.hidden = true;
+  }
+
+  function doReset() {
+    L.resetBoard(storage, studentId);
+    stamps = [];
+    boardMode = 'listen';
+    unlocked = false;
+
+    listenState.lastT = 0;
+    listenState.frontier = 0;
+    listenState.reachedEnd = false;
+    tracker.setup(dur);
+    tracker.clear();
+
+    try { audio.pause(); } catch (e) {}
+    try { audio.currentTime = 0; } catch (e) {}
+    seekSlider.value = '0';
+    timeText.textContent = fmtTime(0) + ' / ' + fmtTime(dur);
+    updateStageForTime(0);
+
+    doneCard.hidden = true;
+    doneCard.classList.remove('just');
+    statusCard.hidden = false;
+    pctNum.textContent = '0';
+    pctInline.textContent = '0%';
+    renderStatus();
+    renderBoard(-1);
+
+    closeResetModal();
+    hideResetBanner();
+    stripResetParam();
+    showToast('도장을 0개로 초기화했어요', 2600);
+    queueDraw();
+  }
+
+  resetOpenBtn.addEventListener('click', openResetModal);
+  resetBannerConfirm.addEventListener('click', openResetModal);
+  resetBannerCancel.addEventListener('click', function () {
+    hideResetBanner();
+    stripResetParam();
+    showToast('초기화를 취소했어요. 도장은 그대로예요 🕯️', 2600);
+  });
+  resetCancel1.addEventListener('click', closeResetModal);
+  resetCancel2.addEventListener('click', closeResetModal);
+  resetNext.addEventListener('click', goResetStep2);
+  resetConfirm.addEventListener('click', doReset);
+  resetModal.addEventListener('click', function (e) {
+    if (e.target === resetModal) closeResetModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !resetModal.hidden) closeResetModal();
+  });
+
+  // ------------------------------------------------------------------ init
+  boardOwner.textContent = L.boardTitle(studentId);
+  if (params.reset) resetBanner.hidden = false;
+
+  setupBuckets(DURATION);
+  applyRate(savedRate);
+  renderBoard(-1);
+  updateStageForTime(0);
+
+  if (unlocked) {
+    listenState.frontier = dur;
+    listenState.lastT = dur;
+    listenState.reachedEnd = true;
+    tracker.fillAll();
+    renderDone(false);
+    updateStageForTime(dur - 0.01);
+    timeText.textContent = fmtTime(dur) + ' / ' + fmtTime(dur);
+    seekSlider.value = String(dur);
+  } else {
+    statusCard.hidden = false;
+    doneCard.hidden = true;
+    renderStatus();
+    refreshProgress();
+  }
+  queueDraw();
+})();
+</script>
+</body>
+</html>
