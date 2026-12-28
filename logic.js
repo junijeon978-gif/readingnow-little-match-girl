@@ -7,6 +7,8 @@
  * - separate board per ?id= value (localStorage key includes the id)
  * - 0.5s heard-bucket tracker: a jump of 2s or more is never credited,
  *   95% of the audio must really have been played and the end reached.
+ * - optional Google Sheet sync helpers: remember the child's name on this device,
+ *   pending/unsent stamps, and server payload -> stamps conversion.
  */
 (function (root, factory) {
   var api = factory();
@@ -20,6 +22,8 @@
   var MAX_STEP = 2.0;      // a timeupdate jump of 2s or more is never credited
   var PASS_RATIO = 0.95;   // 95% of the audio must really have been played
   var STORE_PREFIX = 'lmg_stampboard_v1::';
+  var STUDENT_KEY = 'lmg_student_v1';
+  var SYNC_PREFIX = 'lmg_sync_v1::';
   var KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
   // ---------------------------------------------------------------- dates (KST)
@@ -165,6 +169,132 @@
     return [];
   }
 
+  // ---------------------------------------------------------------- Google Sheet sync helpers
+  // The child's name is remembered on this device so the plain URL reopens her board.
+  function sanitizeName(raw) {
+    return sanitizeId(raw);
+  }
+
+  function loadStudentName(storage) {
+    if (!storage) return '';
+    try {
+      var raw = storage.getItem(STUDENT_KEY);
+      return raw ? sanitizeName(raw) : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function saveStudentName(storage, name) {
+    var n = sanitizeName(name);
+    if (!storage) return n;
+    try {
+      if (n) storage.setItem(STUDENT_KEY, n);
+      else if (typeof storage.removeItem === 'function') storage.removeItem(STUDENT_KEY);
+    } catch (e) {}
+    return n;
+  }
+
+  // Per-student sync bookkeeping:
+  //   pending      dates stamped on this device that the server has not confirmed yet
+  //   synced       true once this device has successfully matched with the server
+  //   pendingReset true when a reset has to be sent to the server again
+  function syncKey(id) {
+    return SYNC_PREFIX + encodeURIComponent(id || '');
+  }
+
+  function normalizeMeta(o) {
+    var meta = { pending: [], synced: false, pendingReset: false };
+    if (!o || typeof o !== 'object') return meta;
+    if (Array.isArray(o.pending)) {
+      for (var i = 0; i < o.pending.length; i++) {
+        var d = o.pending[i];
+        if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && meta.pending.indexOf(d) === -1) {
+          meta.pending.push(d);
+        }
+      }
+    }
+    meta.synced = !!o.synced;
+    meta.pendingReset = !!o.pendingReset;
+    return meta;
+  }
+
+  function loadSyncMeta(storage, id) {
+    if (!storage) return normalizeMeta(null);
+    try {
+      var raw = storage.getItem(syncKey(id));
+      if (!raw) return normalizeMeta(null);
+      return normalizeMeta(JSON.parse(raw));
+    } catch (e) {
+      return normalizeMeta(null);
+    }
+  }
+
+  function saveSyncMeta(storage, id, meta) {
+    if (!storage) return false;
+    try {
+      storage.setItem(syncKey(id), JSON.stringify(normalizeMeta(meta)));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function addPending(storage, id, date) {
+    var meta = loadSyncMeta(storage, id);
+    if (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && meta.pending.indexOf(date) === -1) {
+      meta.pending.push(date);
+      meta.pending.sort();
+    }
+    saveSyncMeta(storage, id, meta);
+    return meta;
+  }
+
+  function removePending(storage, id, date) {
+    var meta = loadSyncMeta(storage, id);
+    meta.pending = meta.pending.filter(function (d) { return d !== date; });
+    saveSyncMeta(storage, id, meta);
+    return meta;
+  }
+
+  // Server payload ({ dates: [...], entries: [{date, at}] }) -> stamps array
+  function serverStamps(data) {
+    var arr = [];
+    if (!data || typeof data !== 'object') return arr;
+    if (Array.isArray(data.entries)) {
+      for (var i = 0; i < data.entries.length; i++) {
+        var e = data.entries[i];
+        if (e && typeof e.date === 'string') {
+          arr.push({ date: e.date, at: (typeof e.at === 'string' && e.at) ? e.at : (e.date + 'T00:00:00+09:00') });
+        }
+      }
+    }
+    if (Array.isArray(data.dates)) {
+      for (var j = 0; j < data.dates.length; j++) {
+        var d = data.dates[j];
+        if (typeof d === 'string') arr.push({ date: d, at: d + 'T00:00:00+09:00' });
+      }
+    }
+    return normalizeStamps(arr);
+  }
+
+  function mergeStamps(a, b) {
+    return normalizeStamps((a || []).concat(b || []));
+  }
+
+  function buildApiUrl(apiUrl, action, boardId, student) {
+    var base = String(apiUrl || '');
+    if (!base) return '';
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    var q = 'action=' + encodeURIComponent(action) + '&board=' + encodeURIComponent(boardId || '');
+    if (student) q += '&student=' + encodeURIComponent(student);
+    return base + sep + q;
+  }
+
+  function stampPayload(boardId, student, dateKst) {
+    return { action: 'stamp', board: boardId, student: student, date_kst: dateKst };
+  }
+
   // ---------------------------------------------------------------- heard-bucket tracker
   function createTracker(duration) {
     var t = {
@@ -304,6 +434,8 @@
     MAX_STEP: MAX_STEP,
     PASS_RATIO: PASS_RATIO,
     STORE_PREFIX: STORE_PREFIX,
+    STUDENT_KEY: STUDENT_KEY,
+    SYNC_PREFIX: SYNC_PREFIX,
     kstParts: kstParts,
     dayKey: dayKey,
     shortDate: shortDate,
@@ -319,6 +451,19 @@
     indexOfStampDate: indexOfStampDate,
     addStamp: addStamp,
     resetBoard: resetBoard,
+    sanitizeName: sanitizeName,
+    loadStudentName: loadStudentName,
+    saveStudentName: saveStudentName,
+    syncKey: syncKey,
+    normalizeMeta: normalizeMeta,
+    loadSyncMeta: loadSyncMeta,
+    saveSyncMeta: saveSyncMeta,
+    addPending: addPending,
+    removePending: removePending,
+    serverStamps: serverStamps,
+    mergeStamps: mergeStamps,
+    buildApiUrl: buildApiUrl,
+    stampPayload: stampPayload,
     createTracker: createTracker,
     clampSeek: clampSeek,
     applyTimeUpdate: applyTimeUpdate,

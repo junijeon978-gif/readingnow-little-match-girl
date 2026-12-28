@@ -689,7 +689,7 @@
   .rb-actions button { min-height: 44px; }
 
   /* ---------------------------------------------------------- quiet reset footer */
-  .reset-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
+  .reset-foot { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
   .btn-reset-quiet {
     min-height: 44px;
     padding: 0 14px;
@@ -703,6 +703,137 @@
   }
   .btn-reset-quiet:active { background: rgba(255, 255, 255, 0.06); }
   .reset-foot-note { font-size: 11.5px; color: rgba(183, 193, 214, 0.5); }
+
+  /* ---------------------------------------------------------- sync note */
+  .sync-note {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    color: rgba(183, 193, 214, 0.85);
+    line-height: 1.45;
+  }
+
+  /* ---------------------------------------------------------- name input modal */
+  .name-input {
+    width: 100%;
+    margin-top: 14px;
+    min-height: 50px;
+    padding: 0 14px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .name-input:focus { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+  .name-input::placeholder { color: var(--muted); opacity: 0.7; font-weight: 500; }
+  .name-error { margin: 8px 0 0; font-size: 13px; color: #ffb09a; }
+
+  /* ---------------------------------------------------------- teacher view */
+  .teacher-view {
+    background: var(--bg-elev);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px 14px;
+  }
+  .teacher-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .teacher-head h2 {
+    margin: 0;
+    font-family: 'Jua', sans-serif;
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--gold);
+    line-height: 1.25;
+  }
+  .teacher-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .teacher-note {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 13px;
+    background: var(--bg-card);
+    border: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .teacher-list {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .teacher-row {
+    display: flex;
+    align-items: center;
+    gap: 10px 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--line-soft);
+  }
+  .teacher-row .t-name {
+    min-width: 64px;
+    font-family: 'Jua', sans-serif;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .teacher-row .t-bar {
+    flex: 1 1 120px;
+    height: 10px;
+    min-width: 80px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .teacher-row .t-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold-hi), var(--gold));
+  }
+  .teacher-row .t-count {
+    font-family: 'Jua', sans-serif;
+    font-size: 17px;
+    color: var(--gold);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .teacher-row .t-last {
+    font-size: 12.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .teacher-row .t-today {
+    padding: 2px 9px 3px;
+    border-radius: 999px;
+    background: rgba(245, 193, 108, 0.18);
+    border: 1px solid var(--line);
+    color: var(--gold-hi);
+    font-family: 'Jua', sans-serif;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  body.teacher-mode .pct-pill,
+  body.teacher-mode #stampBoard,
+  body.teacher-mode #statusCard,
+  body.teacher-mode #doneCard,
+  body.teacher-mode .main-grid,
+  body.teacher-mode #resetBanner,
+  body.teacher-mode #resetOpenBtn,
+  body.teacher-mode #nameChangeBtn { display: none !important; }
 
   /* ---------------------------------------------------------- modal */
   body.modal-open { overflow: hidden; }
@@ -789,6 +920,7 @@
     </div>
     <ol class="stamp-grid" id="stampGrid" aria-label="성냥불 도장 20칸"></ol>
     <p class="board-foot" id="boardFoot">도장이 쌓이면 선생님께 이 화면을 캡처해서 보내 주세요!</p>
+    <p class="sync-note" id="syncStatus" hidden aria-live="polite"></p>
   </section>
 
   <section class="status-card" id="statusCard">
@@ -827,7 +959,7 @@
       <h2 id="doneTitle">축하해요! 오늘의 도장이 찍혔어요</h2>
       <p class="done-when" id="doneAtText"></p>
       <p class="done-again" id="doneAgain" hidden></p>
-      <p class="capture-hint">선생님께 이 화면을 캡처해서 보내 주세요!</p>
+      <p class="capture-hint" id="captureHint">선생님께 이 화면을 캡처해서 보내 주세요!</p>
     </div>
   </section>
 
@@ -896,7 +1028,24 @@
     </section>
   </div>
 
+  <section class="teacher-view" id="teacherView" hidden aria-labelledby="teacherTitle">
+    <div class="teacher-head">
+      <div>
+        <h2 id="teacherTitle">👩‍🏫 선생님 현황</h2>
+        <p class="board-sub">구글 시트에 기록된 모든 친구의 도장 수와 최근 듣기 날짜예요.</p>
+      </div>
+      <div class="teacher-actions">
+        <button type="button" class="btn-chip" id="teacherRefresh">새로고침</button>
+        <button type="button" class="btn-chip" id="teacherClose">학생 화면으로</button>
+      </div>
+    </div>
+    <div class="teacher-note" id="teacherNote" hidden></div>
+    <ol class="teacher-list" id="teacherList"></ol>
+  </section>
+
   <footer class="reset-foot">
+    <button type="button" class="btn-reset-quiet" id="teacherOpenBtn">👩‍🏫 선생님 현황</button>
+    <button type="button" class="btn-reset-quiet" id="nameChangeBtn">이름 바꾸기</button>
     <button type="button" class="btn-reset-quiet" id="resetOpenBtn">도장 초기화</button>
     <span class="reset-foot-note">선생님·관리용</span>
   </footer>
@@ -925,8 +1074,23 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="nameModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="이름 입력">
+    <div class="modal-ic" aria-hidden="true">🕯️</div>
+    <h3>누구의 도장판인가요?</h3>
+    <p>이름을 한 번만 적으면 다음부터는 이 기기에서 바로 열려요.</p>
+    <input type="text" class="name-input" id="nameInput" maxlength="24" placeholder="예: 지효" autocomplete="off" enterkeyhint="done">
+    <p class="name-error" id="nameError" hidden>이름을 먼저 적어 주세요.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-modal-ghost" id="nameCancel">취소</button>
+      <button type="button" class="btn-modal-next" id="nameSave">시작하기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="config.js"></script>
 <script src="timeline_data.js"></script>
 <script src="logic.js"></script>
 <script id="appScript">
@@ -946,6 +1110,9 @@
   var ALREADY_TODAY_MSG = '오늘 도장은 이미 받았어요! 다시 듣기는 언제든 가능해요 🕯️';
   var FULL_MSG = '20회 도장판을 모두 채웠어요! 🎉';
   var THANKS_CAPTURE = '선생님께 이 화면을 캡처해서 보내 주세요!';
+  var CAPTURE_HINT_DEFAULT = '선생님께 이 화면을 캡처해서 보내 주세요!';
+  var CAPTURE_HINT_SYNC = '☁️ 선생님 화면에 자동으로 기록돼요!';
+  var SYNC_OK_NOTE = '☁️ 구글 시트와 연결됨 · 선생님이 바로 볼 수 있어요';
 
   var FLAME_SVG =
     '<svg viewBox="0 0 32 44" aria-hidden="true">' +
@@ -981,6 +1148,20 @@
   var stampCount = document.getElementById('stampCount');
   var stampGrid = document.getElementById('stampGrid');
   var boardFoot = document.getElementById('boardFoot');
+  var syncStatus = document.getElementById('syncStatus');
+  var captureHint = document.getElementById('captureHint');
+  var nameModal = document.getElementById('nameModal');
+  var nameInput = document.getElementById('nameInput');
+  var nameError = document.getElementById('nameError');
+  var nameCancel = document.getElementById('nameCancel');
+  var nameSave = document.getElementById('nameSave');
+  var nameChangeBtn = document.getElementById('nameChangeBtn');
+  var teacherOpenBtn = document.getElementById('teacherOpenBtn');
+  var teacherView = document.getElementById('teacherView');
+  var teacherRefresh = document.getElementById('teacherRefresh');
+  var teacherClose = document.getElementById('teacherClose');
+  var teacherNote = document.getElementById('teacherNote');
+  var teacherList = document.getElementById('teacherList');
 
   var resetBanner = document.getElementById('resetBanner');
   var resetBannerConfirm = document.getElementById('resetBannerConfirm');
@@ -996,9 +1177,9 @@
   var resetNext = document.getElementById('resetNext');
   var resetConfirm = document.getElementById('resetConfirm');
 
-  // ------------------------------------------------------------------ URL params (?id= & ?reset=1)
+  // ------------------------------------------------------------------ URL params (?id= & ?reset=1 & ?teacher=1)
   function readParams() {
-    var out = { id: '', reset: false };
+    var out = { id: '', reset: false, teacher: false };
     var q = window.location.search || '';
     if (q.charAt(0) === '?') q = q.slice(1);
     if (!q) return out;
@@ -1007,6 +1188,7 @@
         var sp = new URLSearchParams(q);
         out.id = L.sanitizeId(sp.get('id') || '');
         out.reset = sp.get('reset') === '1';
+        out.teacher = sp.get('teacher') === '1';
         return out;
       } catch (e) {}
     }
@@ -1019,11 +1201,13 @@
       try { v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
       if (k === 'id') out.id = L.sanitizeId(v);
       else if (k === 'reset' && v === '1') out.reset = true;
+      else if (k === 'teacher' && v === '1') out.teacher = true;
     }
     return out;
   }
 
   var params = readParams();
+  var hasExplicitId = !!params.id;
   var studentId = params.id;
 
   // ------------------------------------------------------------------ storage (fallback to memory when blocked)
@@ -1048,17 +1232,40 @@
     storage = createMemStorage();
   }
 
+  // ------------------------------------------------------------------ sync config (config.js)
+  var CFG = window.STAMPBOARD_CONFIG || {};
+  var API_URL = typeof CFG.apiUrl === 'string' ? CFG.apiUrl.replace(/^\s+|\s+$/g, '') : '';
+  var BOARD_ID_RAW = typeof CFG.boardId === 'string' ? CFG.boardId.replace(/^\s+|\s+$/g, '') : '';
+  var BOARD_ID = BOARD_ID_RAW || 'little_match_girl';
+  var SYNC_ON = !!API_URL;
+  var teacherMode = !!params.teacher;
+  var syncMeta = { pending: [], synced: false, pendingReset: false };
+
+  // ------------------------------------------------------------------ who is this device for?
+  // ?id= wins; otherwise the name entered once on this device; otherwise ask with the name modal.
+  var storedName = L.loadStudentName(storage);
+  if (studentId) {
+    if (studentId !== storedName) storedName = L.saveStudentName(storage, studentId);
+  } else {
+    studentId = storedName;
+  }
+  if (SYNC_ON && studentId) syncMeta = L.loadSyncMeta(storage, studentId);
+
   // ------------------------------------------------------------------ board state
-  var stamps = L.loadBoard(storage, studentId);
+  var stamps = studentId ? L.loadBoard(storage, studentId) : [];
 
   // 'listen'         → today's stamp not earned yet: listen fully to earn it
   // 'already_today'  → today's stamp already earned (same KST day): re-listening is free
   // 'full'           → all 20 stamps collected: re-listening is free
   var boardMode = 'listen';
-  if (L.stampForDay(stamps, Date.now())) boardMode = 'already_today';
-  else if (stamps.length >= GOAL) boardMode = 'full';
-
-  var unlocked = boardMode !== 'listen';
+  var unlocked = false;
+  function computeBoardMode() {
+    if (L.stampForDay(stamps, Date.now())) boardMode = 'already_today';
+    else if (stamps.length >= GOAL) boardMode = 'full';
+    else boardMode = 'listen';
+    unlocked = boardMode !== 'listen';
+  }
+  computeBoardMode();
 
   // ------------------------------------------------------------------ playback state
   var dur = DURATION;
@@ -1115,7 +1322,9 @@
     if (!storagePersistent) return '⚠ 이 브라우저 설정에서는 도장이 저장되지 않아요. 일반 브라우저 창에서 다시 열어 주세요.';
     if (boardMode === 'full') return '20칸을 모두 채웠어요! 🎉 다시 들어도 도장은 그대로예요.';
     if (boardMode === 'already_today') return '오늘 도장 완료! 내일 다시 들으면 도장이 하나 더 쌓여요 🕯️';
-    if (stamps.length === 0) return '첫 번째 성냥불 도장을 기다리고 있어요 🕯️ 도장이 찍히면 선생님께 캡처해서 보내 주세요!';
+    if (stamps.length === 0) return SYNC_ON
+      ? '첫 번째 성냥불 도장을 기다리고 있어요 🕯️ 끝까지 들으면 선생님 화면에 저절로 기록돼요!'
+      : '첫 번째 성냥불 도장을 기다리고 있어요 🕯️ 도장이 찍히면 선생님께 캡처해서 보내 주세요!';
     return '지금 ' + stamps.length + '개 모았어요! 오늘 들으면 ' + (stamps.length + 1) + '번째 도장이 찍혀요.';
   }
 
@@ -1337,13 +1546,16 @@
 
   function completeNow() {
     if (unlocked) return;
+    if (!studentId) return;
     var res = L.addStamp(storage, studentId, Date.now());
     var popIndex = -1;
+    var addedDate = '';
 
     if (res.added) {
       stamps = res.stamps;
       popIndex = L.indexOfStampDate(stamps, res.stamp.date);
       boardMode = 'listen';
+      addedDate = res.stamp.date;
       showToast('🕯️ 오늘의 도장이 찍혔어요! ' + stamps.length + ' / ' + GOAL + '회', 3200);
     } else if (res.reason === 'already_today') {
       stamps = res.stamps;
@@ -1362,6 +1574,7 @@
     tracker.fillAll();
     renderBoard(popIndex);
     renderDone(true);
+    if (SYNC_ON && addedDate) pushStampToServer(addedDate);
   }
 
   // ------------------------------------------------------------------ transport
@@ -1555,12 +1768,7 @@
     resetBanner.hidden = true;
   }
 
-  function doReset() {
-    L.resetBoard(storage, studentId);
-    stamps = [];
-    boardMode = 'listen';
-    unlocked = false;
-
+  function resetPlayerToStart() {
     listenState.lastT = 0;
     listenState.frontier = 0;
     listenState.reachedEnd = false;
@@ -1570,14 +1778,23 @@
     try { audio.pause(); } catch (e) {}
     try { audio.currentTime = 0; } catch (e) {}
     seekSlider.value = '0';
+    pctNum.textContent = '0';
+    pctInline.textContent = '0%';
     timeText.textContent = fmtTime(0) + ' / ' + fmtTime(dur);
     updateStageForTime(0);
 
     doneCard.hidden = true;
     doneCard.classList.remove('just');
     statusCard.hidden = false;
-    pctNum.textContent = '0';
-    pctInline.textContent = '0%';
+  }
+
+  function doReset() {
+    if (studentId) L.resetBoard(storage, studentId);
+    stamps = [];
+    boardMode = 'listen';
+    unlocked = false;
+
+    resetPlayerToStart();
     renderStatus();
     renderBoard(-1);
 
@@ -1585,6 +1802,7 @@
     hideResetBanner();
     stripResetParam();
     showToast('도장을 0개로 초기화했어요', 2600);
+    if (SYNC_ON && studentId) pushResetToServer();
     queueDraw();
   }
 
@@ -1604,11 +1822,433 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !resetModal.hidden) closeResetModal();
+    if (e.key === 'Escape' && !nameModal.hidden && nameModal.dataset.mode === 'change') closeNameModal();
   });
+
+  // ------------------------------------------------------------------ sync: Google Sheet (Apps Script)
+  function setSyncNote(text) {
+    if (!syncStatus) return;
+    if (!text) { syncStatus.hidden = true; syncStatus.textContent = ''; return; }
+    syncStatus.textContent = text;
+    syncStatus.hidden = false;
+  }
+
+  function todayKstKey() { return L.dayKey(Date.now()); }
+
+  // Tiny JSON client. fetch() keeps this simple; tests plug in a synchronous thenable.
+  function httpJson(url, opts, cb) {
+    var f = (typeof window.fetch === 'function') ? window.fetch : null;
+    if (!f) { cb(new Error('no_fetch')); return; }
+    try {
+      f(url, opts).then(function (res) {
+        if (!res || !res.ok) { cb(new Error('http')); return; }
+        res.json().then(function (data) { cb(null, data); }, function (e) { cb(e || new Error('json')); });
+      }, function (err) { cb(err || new Error('net')); });
+    } catch (e) { cb(e || new Error('fetch')); }
+  }
+
+  function apiGet(action, student, cb) {
+    var url = L.buildApiUrl(API_URL, action, BOARD_ID, student || '');
+    httpJson(url, { method: 'GET' }, cb);
+  }
+
+  function apiPost(payload, cb) {
+    // text/plain keeps this a "simple request" so the browser skips the CORS preflight.
+    httpJson(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }, cb);
+  }
+
+  function persistSyncMeta() {
+    if (!SYNC_ON || !studentId) return;
+    L.saveSyncMeta(storage, studentId, syncMeta);
+  }
+
+  function localStampsForDates(dates) {
+    var local = studentId ? L.loadBoard(storage, studentId) : [];
+    var byDate = {};
+    for (var i = 0; i < local.length; i++) byDate[local[i].date] = local[i];
+    var out = [];
+    for (var j = 0; j < dates.length; j++) {
+      var d = dates[j];
+      out.push(byDate[d] || { date: d, at: d + 'T00:00:00+09:00' });
+    }
+    return out;
+  }
+
+  // Replace the board with what the server returned (plus any still-pending offline stamps).
+  function applyServerPayload(data, justNow) {
+    if (!data || data.ok === false) return false;
+    var remote = L.serverStamps(data);
+    if (syncMeta.pending.length) {
+      remote = L.mergeStamps(remote, localStampsForDates(syncMeta.pending));
+    }
+    var wasUnlocked = unlocked;
+    stamps = remote;
+    if (studentId) L.saveBoard(storage, studentId, stamps);
+    computeBoardMode();
+
+    if (unlocked) {
+      if (!wasUnlocked) {
+        listenState.lastT = dur;
+        listenState.frontier = dur;
+        listenState.reachedEnd = true;
+        tracker.fillAll();
+        renderDone(false);
+        updateStageForTime(dur - 0.01);
+        timeText.textContent = fmtTime(dur) + ' / ' + fmtTime(dur);
+        seekSlider.value = String(dur);
+      } else {
+        renderDone(false);
+      }
+    } else if (wasUnlocked) {
+      resetPlayerToStart();
+      renderStatus();
+      refreshProgress();
+    } else {
+      statusCard.hidden = false;
+      doneCard.hidden = true;
+      renderStatus();
+      refreshProgress();
+    }
+    renderBoard(justNow ? L.indexOfStampDate(stamps, todayKstKey()) : -1);
+    return true;
+  }
+
+  function pushStampToServer(dateKst) {
+    if (!SYNC_ON || !studentId) return;
+    syncMeta = L.loadSyncMeta(storage, studentId);
+    if (syncMeta.pending.indexOf(dateKst) === -1) syncMeta.pending.push(dateKst);
+    syncMeta.pending.sort();
+    persistSyncMeta();
+    setSyncNote('☁️ 구글 시트에 저장하는 중…');
+    apiPost(L.stampPayload(BOARD_ID, studentId, dateKst), function (err, data) {
+      if (err || !data || data.ok === false) {
+        setSyncNote('📴 지금은 연결이 안 돼서 이 기기에만 저장했어요. 다음에 열면 선생님께 자동으로 전달돼요.');
+        return;
+      }
+      syncMeta.pending = syncMeta.pending.filter(function (d) { return d !== dateKst; });
+      syncMeta.synced = true;
+      persistSyncMeta();
+      var remote = L.serverStamps(data);
+      if (remote.length >= stamps.length) {
+        stamps = remote;
+        if (studentId) L.saveBoard(storage, studentId, stamps);
+        renderBoard(L.indexOfStampDate(stamps, dateKst));
+      }
+      setSyncNote('☁️ 구글 시트에 저장됨 · 선생님이 바로 볼 수 있어요');
+    });
+  }
+
+  function pushResetToServer() {
+    if (!SYNC_ON || !studentId) return;
+    syncMeta = L.loadSyncMeta(storage, studentId);
+    syncMeta.pending = [];
+    syncMeta.pendingReset = true;
+    persistSyncMeta();
+    setSyncNote('☁️ 구글 시트에서도 초기화하는 중…');
+    apiPost({ action: 'reset', board: BOARD_ID, student: studentId }, function (err, data) {
+      if (err || !data || data.ok === false) {
+        if (data && data.error === 'bad_pin') {
+          syncMeta.pendingReset = false;
+          persistSyncMeta();
+          setSyncNote('🔒 구글 시트 초기화에는 PIN이 필요해요. 선생님께 알려 주세요.');
+          return;
+        }
+        setSyncNote('📴 이 기기에서는 초기화됐어요. 인터넷이 연결되면 구글 시트에도 자동으로 반영돼요.');
+        return;
+      }
+      syncMeta.pendingReset = false;
+      syncMeta.synced = true;
+      persistSyncMeta();
+      setSyncNote('☁️ 구글 시트에서도 초기화했어요');
+    });
+  }
+
+  function syncInit() {
+    if (!SYNC_ON || !studentId || teacherMode) return;
+    syncMeta = L.loadSyncMeta(storage, studentId);
+    setSyncNote('☁️ 기록을 불러오는 중…');
+    if (syncMeta.pendingReset) {
+      apiPost({ action: 'reset', board: BOARD_ID, student: studentId }, function (err, res) {
+        if (!err && res && res.ok !== false) {
+          syncMeta.pendingReset = false;
+          persistSyncMeta();
+        } else if (res && res.error === 'bad_pin') {
+          syncMeta.pendingReset = false;
+          persistSyncMeta();
+        }
+        fetchAndMergeFromServer();
+      });
+    } else {
+      fetchAndMergeFromServer();
+    }
+  }
+
+  function fetchAndMergeFromServer() {
+    apiGet('get', studentId, function (err, data) {
+      if (err || !data || data.ok === false) {
+        if (syncMeta.pending.length) {
+          setSyncNote('📴 오프라인 — 이 기기에 저장된 도장은 다음에 열 때 자동으로 구글 시트에 저장돼요.');
+        } else {
+          setSyncNote('📴 오프라인 상태예요. 인터넷이 연결되면 자동으로 구글 시트와 맞춰져요.');
+        }
+        return;
+      }
+      var remote = L.serverStamps(data);
+      var remoteDates = {};
+      for (var r = 0; r < remote.length; r++) remoteDates[remote[r].date] = true;
+
+      var toPush = [];
+      for (var i = 0; i < syncMeta.pending.length; i++) {
+        if (!remoteDates[syncMeta.pending[i]]) toPush.push(syncMeta.pending[i]);
+      }
+      // First successful sync on this device: carry over stamps earned before sync was switched on.
+      if (!syncMeta.synced) {
+        var local = L.loadBoard(storage, studentId);
+        for (var k = 0; k < local.length; k++) {
+          if (!remoteDates[local[k].date] && toPush.indexOf(local[k].date) === -1) toPush.push(local[k].date);
+        }
+      }
+      toPush.sort();
+      if (!toPush.length) {
+        syncMeta.pending = [];
+        syncMeta.synced = true;
+        persistSyncMeta();
+        applyServerPayload(data, false);
+        setSyncNote(SYNC_OK_NOTE);
+        return;
+      }
+      postQueue(toPush, 0, data);
+    });
+  }
+
+  function postQueue(queue, idx, lastData) {
+    if (idx >= queue.length) {
+      syncMeta.pending = [];
+      syncMeta.synced = true;
+      persistSyncMeta();
+      applyServerPayload(lastData, false);
+      setSyncNote(SYNC_OK_NOTE);
+      return;
+    }
+    var d = queue[idx];
+    apiPost(L.stampPayload(BOARD_ID, studentId, d), function (err, res) {
+      if (!err && res && res.ok !== false) {
+        syncMeta.pending = syncMeta.pending.filter(function (x) { return x !== d; });
+        persistSyncMeta();
+        if (res.count !== undefined) lastData = res;
+        postQueue(queue, idx + 1, lastData);
+        return;
+      }
+      // Keep this and the rest queued for the next visit.
+      syncMeta.pending = queue.slice(idx);
+      persistSyncMeta();
+      applyServerPayload(lastData, false);
+      setSyncNote('📴 일부 기록을 지금 보내지 못했어요. 다음에 열 때 다시 보낼게요.');
+    });
+  }
+
+  // ------------------------------------------------------------------ name modal (first visit / rename)
+  function applyCaptureHint() {
+    if (!captureHint) return;
+    captureHint.textContent = SYNC_ON ? CAPTURE_HINT_SYNC : CAPTURE_HINT_DEFAULT;
+  }
+
+  function openNameModal(isChange) {
+    lastFocus = document.activeElement;
+    nameModal.dataset.mode = isChange ? 'change' : 'first';
+    nameInput.value = (isChange && studentId) ? studentId : '';
+    nameError.hidden = true;
+    nameCancel.hidden = !isChange;
+    nameSave.textContent = isChange ? '저장' : '시작하기';
+    nameModal.hidden = false;
+    document.body.classList.add('modal-open');
+    try { nameInput.focus(); } catch (e) {}
+  }
+
+  function closeNameModal() {
+    nameModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function setUrlId(name) {
+    try {
+      if (!window.history || !window.history.replaceState) return;
+      var sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('id') === null) return;
+      sp.set('id', name);
+      var qs = sp.toString();
+      window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+    } catch (e) {}
+  }
+
+  function enterStudentBoard() {
+    boardOwner.textContent = L.boardTitle(studentId);
+    stamps = studentId ? L.loadBoard(storage, studentId) : [];
+    computeBoardMode();
+    resetPlayerToStart();
+    if (unlocked) {
+      listenState.lastT = dur;
+      listenState.frontier = dur;
+      listenState.reachedEnd = true;
+      tracker.fillAll();
+      renderDone(false);
+      updateStageForTime(dur - 0.01);
+      timeText.textContent = fmtTime(dur) + ' / ' + fmtTime(dur);
+      seekSlider.value = String(dur);
+    } else {
+      renderStatus();
+      refreshProgress();
+    }
+    renderBoard(-1);
+    queueDraw();
+    if (params.reset) resetBanner.hidden = false;
+    if (SYNC_ON) syncInit();
+    else setSyncNote('');
+  }
+
+  function submitName() {
+    var name = L.sanitizeName(nameInput.value);
+    if (!name) {
+      nameError.hidden = false;
+      try { nameInput.focus(); } catch (e) {}
+      return;
+    }
+    var wasChange = nameModal.dataset.mode === 'change';
+    if (name === studentId) {
+      closeNameModal();
+      return;
+    }
+    // First time on the plain URL: carry over stamps earned on the old unnamed default board.
+    if (!studentId && !hasExplicitId) {
+      var anon = L.loadBoard(storage, '');
+      if (anon.length) {
+        var merged = L.mergeStamps(anon, L.loadBoard(storage, name));
+        L.saveBoard(storage, name, merged);
+        L.resetBoard(storage, '');
+      }
+    }
+    L.saveStudentName(storage, name);
+    studentId = name;
+    if (hasExplicitId) setUrlId(name);
+    closeNameModal();
+    if (wasChange && SYNC_ON) syncMeta = L.loadSyncMeta(storage, studentId);
+    enterStudentBoard();
+  }
+
+  nameChangeBtn.addEventListener('click', function () { openNameModal(true); });
+  nameCancel.addEventListener('click', closeNameModal);
+  nameSave.addEventListener('click', submitName);
+  nameInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); submitName(); }
+  });
+
+  // ------------------------------------------------------------------ teacher view (all students)
+  function studentBoardSnapshot() {
+    var local = studentId ? L.loadBoard(storage, studentId) : [];
+    return { count: local.length, lastDate: local.length ? local[local.length - 1].date : '' };
+  }
+
+  function renderTeacherRows(students) {
+    var html = '';
+    var today = todayKstKey();
+    for (var i = 0; i < students.length; i++) {
+      var s = students[i] || {};
+      var name = String(s.student || '');
+      var cnt = Number(s.count);
+      if (!isFinite(cnt)) cnt = 0;
+      cnt = Math.max(0, Math.min(GOAL, Math.floor(cnt)));
+      var last = String(s.lastDate || '');
+      var pct = Math.round(cnt / GOAL * 100);
+      var lastText = '';
+      if (last) {
+        var ms = new Date(last + 'T00:00:00+09:00').getTime();
+        lastText = isNaN(ms) ? last : L.koreanDate(ms);
+      }
+      html += '<li class="teacher-row" data-student="' + escapeHtml(name) + '">' +
+        '<span class="t-name">' + escapeHtml(name) + '</span>' +
+        '<span class="t-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="t-count">' + cnt + ' / ' + GOAL + '</span>' +
+        (lastText ? '<span class="t-last">최근 ' + escapeHtml(lastText) + '</span>' : '<span class="t-last">아직 없음</span>') +
+        (last && last === today ? '<span class="t-today">오늘 완료</span>' : '') +
+        '</li>';
+    }
+    teacherList.innerHTML = html;
+  }
+
+  function loadTeacherSummary() {
+    teacherList.innerHTML = '';
+    teacherNote.hidden = true;
+    if (!SYNC_ON) {
+      var msg = '구글 시트 연동이 아직 설정되지 않았어요.<br>config.js의 <b>apiUrl</b>에 Apps Script 웹 앱 주소를 넣으면 모든 친구의 현황이 여기에 나타나요.';
+      if (studentId) {
+        var snap = studentBoardSnapshot();
+        msg += '<br>이 기기에 저장된 기록: <b>' + escapeHtml(studentId) + '</b> · ' + snap.count + ' / ' + GOAL + '회';
+      }
+      teacherNote.innerHTML = msg;
+      teacherNote.hidden = false;
+      return;
+    }
+    teacherNote.textContent = '학생 기록을 불러오는 중…';
+    teacherNote.hidden = false;
+    apiGet('summary', '', function (err, data) {
+      if (err || !data || data.ok === false) {
+        teacherNote.textContent = '지금은 학생 현황을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.';
+        teacherNote.hidden = false;
+        return;
+      }
+      var students = Array.isArray(data.students) ? data.students : [];
+      if (!students.length) {
+        teacherNote.textContent = '아직 도장을 기록한 친구가 없어요. 아이가 링크를 열고 첫 도장을 받으면 여기에 나타나요.';
+        teacherNote.hidden = false;
+        return;
+      }
+      teacherNote.hidden = true;
+      renderTeacherRows(students);
+    });
+  }
+
+  function stripTeacherParam() {
+    try {
+      if (!window.history || !window.history.replaceState) return;
+      var sp = new URLSearchParams(window.location.search || '');
+      if (sp.get('teacher') === '1') {
+        sp.delete('teacher');
+        var qs = sp.toString();
+        window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      }
+    } catch (e) {}
+  }
+
+  function showTeacherMode(on) {
+    teacherMode = !!on;
+    document.body.classList.toggle('teacher-mode', teacherMode);
+    teacherView.hidden = !teacherMode;
+    teacherOpenBtn.textContent = teacherMode ? '↩ 학생 화면으로' : '👩‍🏫 선생님 현황';
+    if (teacherMode) {
+      try { audio.pause(); } catch (e) {}
+      loadTeacherSummary();
+    } else {
+      stripTeacherParam();
+      if (!studentId) openNameModal(false);
+    }
+  }
+
+  teacherOpenBtn.addEventListener('click', function () { showTeacherMode(!teacherMode); });
+  teacherClose.addEventListener('click', function () { showTeacherMode(false); });
+  teacherRefresh.addEventListener('click', function () { loadTeacherSummary(); });
 
   // ------------------------------------------------------------------ init
   boardOwner.textContent = L.boardTitle(studentId);
-  if (params.reset) resetBanner.hidden = false;
+  if (params.reset && studentId) resetBanner.hidden = false;
+  applyCaptureHint();
 
   setupBuckets(DURATION);
   applyRate(savedRate);
@@ -1631,6 +2271,14 @@
     refreshProgress();
   }
   queueDraw();
+
+  if (teacherMode) {
+    showTeacherMode(true);
+  } else if (!studentId) {
+    openNameModal(false);
+  } else if (SYNC_ON) {
+    syncInit();
+  }
 })();
 </script>
 </body>
