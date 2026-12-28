@@ -6,6 +6,6 @@
  *   - 주소를 넣으면: 구글 시트와 실시간 동기화 (선생님 현황 · 다른 기기와 같은 도장 수)
  */
 window.STAMPBOARD_CONFIG = {
-  apiUrl: '',
+  apiUrl: 'https://script.google.com/macros/s/AKfycbyQaXnVI8m9bFY6-MKw1JLZREfMhHix3QUFrBOxYSrZTEKB1Oc4XVxC0j7ntLS6WMRh/exec',
   boardId: 'little_match_girl'
 };
